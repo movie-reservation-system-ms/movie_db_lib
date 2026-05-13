@@ -1,0 +1,153 @@
+
+syntax = "proto3";
+
+package movie_service.read;
+
+option go_package = "github.com/movie-reservation-system-ms/movie_db_lib/;movie_model";
+
+import "movie.proto";
+import "google/protobuf/timestamp.proto";
+
+/*
+|--------------------------------------------------------------------------
+| Movie Read Service
+|--------------------------------------------------------------------------
+|
+| Read-only APIs for movie management system.
+|
+| Responsibilities:
+| - Fetch movies
+| - Fetch movie details
+| - Fetch movie shows
+|
+| Authentication:
+| - Internal gateway authentication via gRPC metadata
+| - Added by API Gateway
+|
+|--------------------------------------------------------------------------
+| REST Reference
+|--------------------------------------------------------------------------
+|
+| GET /movies
+| GET /movies/{id}
+| GET /movies/{id}/shows
+|
+|--------------------------------------------------------------------------
+*/
+
+service MovieReadService {
+
+  /*
+  |--------------------------------------------------------------------------
+  | Get Movies
+  |--------------------------------------------------------------------------
+  |
+  | Fetch all available movies.
+  |
+  | REST:
+  | GET /movies
+  |
+  */
+  rpc GetMovies(GetMoviesRequest) returns (GetMoviesResponse);
+
+  /*
+  |--------------------------------------------------------------------------
+  | Get Movie By ID
+  |--------------------------------------------------------------------------
+  |
+  | Fetch single movie details.
+  |
+  | REST:
+  | GET /movies/{id}
+  |
+  */
+  rpc GetMovieById(GetMovieByIdRequest) returns (GetMovieByIdResponse);
+
+  /*
+  |--------------------------------------------------------------------------
+  | Get Movie Shows
+  |--------------------------------------------------------------------------
+  |
+  | Fetch all schedules/shows for movie.
+  |
+  | REST:
+  | GET /movies/{id}/shows
+  |
+  */
+  rpc GetMovieShows(GetMovieShowsRequest) returns (GetMovieShowsResponse);
+}
+
+/*
+|--------------------------------------------------------------------------
+| Get Movies
+|--------------------------------------------------------------------------
+*/
+
+message GetMoviesRequest {
+
+  // Pagination limit
+  uint32 limit = 1;
+
+  // Pagination offset
+  uint32 offset = 2;
+
+  // Search keyword
+  optional string search = 3;
+
+  // Filter by language
+  optional string language = 4;
+
+  // Filter by genre
+  optional string genre = 5;
+}
+
+message GetMoviesResponse {
+
+  // Movie list
+  repeated movie_service.model.Movie movies = 1;
+
+  // Total records
+  uint64 total = 2;
+
+  // Pagination limit
+  uint32 limit = 3;
+
+  // Pagination offset
+  uint32 offset = 4;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Get Movie By ID
+|--------------------------------------------------------------------------
+*/
+
+message GetMovieByIdRequest {
+
+  // Movie identifier
+  string movie_id = 1;
+}
+
+message GetMovieByIdResponse {
+
+  // Movie entity
+  movie_service.model.Movie movie = 1;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Get Movie Shows
+|--------------------------------------------------------------------------
+*/
+
+message GetMovieShowsRequest {
+
+  // Movie identifier
+  string movie_id = 1;
+}
+
+message GetMovieShowsResponse {
+
+  // Movie shows
+  repeated movie_service.model.MovieShow shows = 1;
+}

@@ -1,0 +1,102 @@
+
+syntax = "proto3";
+
+package movie_service.model;
+
+option go_package = "github.com/movie-reservation-system-ms/movie_db_lib/;movie_model";
+
+import "google/protobuf/timestamp.proto";
+
+
+
+/*
+|--------------------------------------------------------------------------
+| Movie Status
+|--------------------------------------------------------------------------
+*/
+enum MovieStatus {
+  MOVIE_STATUS_UNSPECIFIED = 0;
+  MOVIE_STATUS_UPCOMING = 1;
+  MOVIE_STATUS_RUNNING = 2;
+  MOVIE_STATUS_ENDED = 3;
+  MOVIE_STATUS_RERELEASE = 4;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Movie Entity
+|--------------------------------------------------------------------------
+*/
+message Movie {
+
+  // Unique movie identifier
+  string movie_id = 1;
+
+  // Movie title
+  string title = 2;
+
+  // Movie description
+  string description = 3;
+
+  // Movie language
+  string language = 4;
+
+  // Movie genre
+  repeated string genres = 5;
+
+  // Movie duration in minutes
+  uint32 duration_minutes = 6;
+
+  // Release date timestamp
+  google.protobuf.Timestamp release_date = 7;
+
+  // Poster image URL
+  string poster_url = 8;
+
+  // Banner image URL
+  string banner_url = 9;
+
+  // Age rating
+  string age_rating = 10;
+
+  // Current movie status
+  MovieStatus status = 11;
+
+  // Record creation timestamp
+  google.protobuf.Timestamp created_at = 12;
+
+  // Record update timestamp
+  google.protobuf.Timestamp updated_at = 13;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Show Entity
+|--------------------------------------------------------------------------
+*/
+message MovieShow {
+
+  // Show identifier
+  string show_id = 1;
+
+  // Movie identifier
+  string movie_id = 2;
+
+  // Theatre identifier
+  string theatre_id = 3;
+
+  // Screen identifier
+  string screen_id = 4;
+
+  // Show start time
+  google.protobuf.Timestamp start_time = 5;
+
+  // Show end time
+  google.protobuf.Timestamp end_time = 6;
+
+  // Ticket price
+  double price = 7;
+
+  // Available seats
+  uint32 available_seats = 8;
+}
